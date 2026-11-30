@@ -47,7 +47,7 @@ What is shared on the Pi and what is robot-specific:
 
 ```bash
 # 1. Install (once) - details in pi_setup/README.md
-git clone <repo> ~/robot_platform        # or unzip the archive
+git clone https://github.com/phucnguyenthanh/robot_platform.git ~/robot_platform
 sudo ~/robot_platform/pi_setup/scripts/install_ros2.sh
 sudo ~/robot_platform/pi_setup/scripts/setup_pi.sh --service
 rosdep update && sudo reboot
