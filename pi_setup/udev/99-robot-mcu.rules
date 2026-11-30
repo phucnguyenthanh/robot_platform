@@ -1,0 +1,17 @@
+# Creates a stable name /dev/robot_mcu for the serial port connected to the MCU, whichever USB port it is plugged into.
+# Install: sudo cp 99-robot-mcu.rules /etc/udev/rules.d/ && sudo udevadm control --reload && sudo udevadm trigger
+# Show the device's real VID:PID:  udevadm info -a -n /dev/ttyACM0 | grep -E 'idVendor|idProduct' | head -2
+
+# ST-LINK/V2-1 Virtual COM Port (Nucleo-F401/F411/F446...)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="374b", SYMLINK+="robot_mcu", MODE="0660", GROUP="dialout"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3752", SYMLINK+="robot_mcu", MODE="0660", GROUP="dialout"
+# ST-LINK/V3 (newer Nucleos)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="374e", SYMLINK+="robot_mcu", MODE="0660", GROUP="dialout"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="374f", SYMLINK+="robot_mcu", MODE="0660", GROUP="dialout"
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="3753", SYMLINK+="robot_mcu", MODE="0660", GROUP="dialout"
+# Direct STM32 USB CDC (the MCU's own USB, not via ST-LINK)
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5740", SYMLINK+="robot_mcu", MODE="0660", GROUP="dialout"
+
+# If the MCU is connected via the Pi's GPIO UART (pin 8 TX / 10 RX), uncomment the line below
+# and comment out the USB lines above so two devices do not share the same name.
+#KERNEL=="ttyAMA0", SYMLINK+="robot_mcu", MODE="0660", GROUP="dialout"

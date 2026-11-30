@@ -1,0 +1,7 @@
+# robot_core joint calibration: actuator_value = direction * joint_value + offset
+# direction: 1 or -1. offset: actuator units (rad or m), used in POSITION mode.
+# Applied by rc_host on every connect; only accepted while the robot is not ENABLED.
+robot: diffbot
+joints:
+  wheel_left:  {direction: -1, offset: 0}
+  wheel_right: {direction:  1, offset: 0}

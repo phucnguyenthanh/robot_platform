@@ -1,0 +1,7 @@
+<library path="robot_core_hardware">
+  <class name="robot_core_hardware/RobotCoreSystem"
+         type="robot_core_hardware::RobotCoreSystem"
+         base_class_type="hardware_interface::SystemInterface">
+    <description>ros2_control SystemInterface for an MCU running the robot_core firmware (via rc_host).</description>
+  </class>
+</library>

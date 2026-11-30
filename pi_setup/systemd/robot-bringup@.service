@@ -1,0 +1,25 @@
+# Runs the ROS 2 bringup at boot. Install:
+#   sudo cp robot-bringup@.service /etc/systemd/system/
+#   sudo cp ../config/robot-bringup.env /etc/default/robot-bringup   (then edit)
+#   sudo systemctl daemon-reload && sudo systemctl enable --now robot-bringup@$USER
+# Xem log: journalctl -u robot-bringup@$USER -f
+[Unit]
+Description=robot_core ROS 2 bringup (user %i)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=%i
+EnvironmentFile=/etc/default/robot-bringup
+ExecStart=/bin/bash -c 'source /opt/ros/$ROS_DISTRO/setup.bash && source $ROBOT_WS/install/setup.bash && exec ros2 launch robot_core_bringup $ROBOT_LAUNCH $ROBOT_LAUNCH_ARGS'
+Restart=on-failure
+RestartSec=3
+# Allow SCHED_FIFO and memory locking in the service
+LimitRTPRIO=99
+LimitMEMLOCK=infinity
+KillSignal=SIGINT
+TimeoutStopSec=10
+
+[Install]
+WantedBy=multi-user.target

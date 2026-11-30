@@ -1,0 +1,23 @@
+# robot_core joint calibration: actuator_value = direction * joint_value + offset
+# direction: 1 or -1. offset: actuator units (rad or m), used in POSITION mode.
+# Applied by rc_host on every connect; only accepted while the robot is not ENABLED.
+robot: hexapod
+joints:
+  L1_coxa:  {direction:  1, offset: 0}
+  L1_femur: {direction:  1, offset: 0}
+  L1_tibia: {direction:  1, offset: 1.5707963}
+  L2_coxa:  {direction:  1, offset: 0}
+  L2_femur: {direction:  1, offset: 0}
+  L2_tibia: {direction:  1, offset: 1.5707963}
+  L3_coxa:  {direction:  1, offset: 0}
+  L3_femur: {direction:  1, offset: 0}
+  L3_tibia: {direction:  1, offset: 1.5707963}
+  R1_coxa:  {direction:  1, offset: 0}
+  R1_femur: {direction: -1, offset: 0}
+  R1_tibia: {direction: -1, offset: -1.5707963}
+  R2_coxa:  {direction:  1, offset: 0}
+  R2_femur: {direction: -1, offset: 0}
+  R2_tibia: {direction: -1, offset: -1.5707963}
+  R3_coxa:  {direction:  1, offset: 0}
+  R3_femur: {direction: -1, offset: 0}
+  R3_tibia: {direction: -1, offset: -1.5707963}

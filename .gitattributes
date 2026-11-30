@@ -1,0 +1,7 @@
+# Store and check out text with LF everywhere: the shell scripts, systemd units and udev rules
+# run on Linux (Pi, WSL) and break with CRLF line endings.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.pdf binary

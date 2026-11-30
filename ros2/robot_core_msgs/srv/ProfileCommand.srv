@@ -1,0 +1,6 @@
+# Send an arbitrary profile command (RC-SPEC-06): cmd + little-endian binary data.
+uint8 cmd
+uint8[] data
+---
+int8 error                  # 0 = OK, negative = error code (RC-SPEC-04 §5), -100.. = host-side error
+string message

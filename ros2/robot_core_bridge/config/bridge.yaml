@@ -1,0 +1,19 @@
+# robot_core_bridge node parameters. Override with a launch argument or --ros-args -p.
+robot_core_bridge:
+  ros__parameters:
+    device: /dev/robot_mcu        # udev symlink (pi_setup/udev). UART GPIO: /dev/ttyAMA0
+    baud: 921600
+    request_timeout_ms: 200
+    telemetry_hz: 50              # -1 = keep the MCU default; must not exceed the MCU's control_hz
+    heartbeat_ms: 0               # 0 = off. If enabled, the MCU will NOT stop by itself when your own application hangs
+    joint_prefix: ""
+    sensor_names: ["battery_v", "foot_contact"]   # in the order of sensors in the MCU config
+    cmd_vel_timeout: 0.5          # s: if cmd_vel is silent longer than this -> send (0, 0)
+    cmd_vel_stamped: false        # true if the cmd_vel source uses TwistStamped (newer Nav2)
+    auto_enable: false            # true: automatically ENABLE the robot on connect
+    disable_on_shutdown: true
+    status_rate: 10.0
+    rt_priority: 0                # 1..99: serial reader thread runs SCHED_FIFO (requires rtprio permission)
+    cpu: -1                       # pin the reader thread to a CPU (Pi 4: 0..3)
+    calibration_file: ""          # joint direction/offset YAML (rc_ctl calib save); "" = firmware values.
+                                  # bridge.launch.py sets it from its calibration_file:= argument
